@@ -157,7 +157,8 @@ See the [network architecture diagram](../diagrams/network-topology.md) and [tro
 - Promiscuous mode is disabled on the host-only adapter.
 - Personal and device identifiers have been redacted from screenshots.
 - Windows Firewall remained enabled; the inbound echo-request rule is restricted to the host-only interface and guest IP.
-- This rule is not a general isolation guarantee. Linux firewall configuration and broader network isolation testing remain pending.
+- The Ubuntu guest now uses an active UFW firewall with default-deny incoming and default-allow outgoing policies. Its SSH exception is restricted to TCP port 22 from the Windows host (192.168.56.1) on enp0s8. The allowed connection was tested successfully; unauthorized rejection and broader isolation testing have not been performed.
+- See [System Patching, Firewall Hardening and SSH Remote Administration](system-hardening-and-ssh.md) for the full Linux firewall configuration and TCP/SSH verification.
 
 ## Skills Demonstrated
 
@@ -185,11 +186,12 @@ See the [network architecture diagram](../diagrams/network-topology.md) and [tro
 - [x] Test Ubuntu-to-Windows communication
 - [x] Create restricted Windows Firewall rule
 - [x] Confirm continued internet connectivity
-- [ ] Verify network isolation
-- [ ] Configure SSH
-- [ ] Configure Linux firewall rules
+- [x] Configure SSH and verify password-authenticated remote access
+- [x] Configure and verify Linux firewall rules
+- [ ] Test unauthorized connection rejection and broader network isolation
+- [ ] Independently verify SSH host fingerprint and configure key-based authentication
 - [ ] Analyse network traffic
 
 ## Status
 
-Milestone 2: Completed. Broader network isolation testing, Linux firewall configuration, SSH and traffic analysis remain pending.
+Milestone 2: Completed. The subsequent SSH and Linux firewall configuration is documented in [Milestone 3](system-hardening-and-ssh.md). Broader isolation testing, additional SSH security verification and traffic analysis remain pending.

@@ -32,3 +32,20 @@ Sensitive information is redacted before publication.
 Personal identifiers and unrelated network configuration details were redacted where applicable. The screenshots document the original lab work; no test results have been fabricated.
 
 The detailed configuration, measured results and troubleshooting are documented in [Network Configuration](../documentation/network-configuration.md) and [Troubleshooting](../documentation/troubleshooting.md).
+
+## Milestone 3: Patching, UFW and SSH evidence
+
+The following original captures have been identified and are awaiting redaction before publication. Filenames are reserved; no links are provided until the approved images are present in the repository.
+
+| Planned file | Description | Publication status |
+|---|---|---|
+| `14-package-update.PNG` | Repository refresh reporting 138 available updates | Pending redaction |
+| `15-system-upgrade.PNG` | Package upgrade output | Pending redaction |
+| `16-ssh-socket-verification.PNG` | Active SSH socket, listeners and initial UFW policies | Pending redaction |
+| `17-ufw-restricted-ssh-rule.PNG` | Source- and interface-specific UFW SSH rule | Pending redaction |
+| `18-ufw-active-status.PNG` | UFW active status and restricted allow rule | Pending redaction |
+| `19-ssh-port-connectivity.PNG` | Windows PowerShell TCP 22 reachability | Pending redaction |
+| `20-ssh-authentication-and-login.PNG` | Initial password failure, subsequent successful SSH login and zero immediately available updates | Pending redaction |
+| `21-ssh-remote-administration.PNG` | Remote Linux administration and environment verification | Pending redaction |
+
+See [Milestone 3 documentation](../documentation/system-hardening-and-ssh.md) for the verified results. No evidence is claimed for unfinished security checks.

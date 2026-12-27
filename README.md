@@ -34,9 +34,13 @@ and defensive cybersecurity.
 - [x] NAT and host-only network configuration
 - [x] Bidirectional Windows–Ubuntu communication
 - [x] Restricted Windows Firewall ICMPv4 rule
+- [x] Ubuntu package updates and system upgrades
+- [x] OpenSSH Server installation and password-based remote administration
+- [x] Linux firewall hardening with UFW and restricted SSH access
+- [ ] Post-upgrade restart requirement verification
+- [ ] Independent SSH host fingerprint verification and key-based authentication
+- [ ] Unauthorized connection rejection and broader network isolation testing
 - [ ] Essential cybersecurity tools
-- [ ] SSH configuration
-- [ ] Linux firewall configuration and broader isolation testing
 - [ ] HTTP server configuration
 - [ ] Network traffic analysis
 - [ ] Security log analysis
@@ -56,6 +60,9 @@ and defensive cybersecurity.
 - Verified IPv4 addressing, routing, internet access and DNS resolution.
 - Diagnosed asymmetric ICMP connectivity and restored bidirectional communication with a narrowly scoped Windows Firewall rule.
 - Resolved a PowerShell permissions error through administrative elevation.
+- Refreshed Ubuntu repositories and performed system upgrades; the subsequent SSH login reported zero immediately available updates.
+- Configured a default-deny inbound UFW firewall and a source- and interface-restricted SSH exception.
+- Verified TCP port 22 reachability from Windows, resolved an initial SSH authentication failure and successfully administered Ubuntu remotely.
 
 ## Skills Developed
 
@@ -68,6 +75,10 @@ and defensive cybersecurity.
 - Virtual networking, IPv4 subnetting and routing
 - ICMP connectivity troubleshooting
 - Windows Firewall administration and least privilege
+- Ubuntu package management and system patching
+- Linux service and socket inspection
+- UFW firewall administration
+- SSH remote administration and authentication troubleshooting
 
 ## Tools and Technologies
 
@@ -75,16 +86,21 @@ and defensive cybersecurity.
 - Ubuntu Desktop
 - Windows PowerShell
 - VBoxManage
+- APT package manager
+- systemd and ss
+- OpenSSH Server and Windows OpenSSH client
+- UFW
 
 ## Documentation
 
 - [Virtual environment setup](documentation/virtual-environment.md)
 - [Ubuntu system verification](documentation/system-verification.md)
 - [Network configuration and Windows Firewall](documentation/network-configuration.md)
+- [System patching, firewall hardening and SSH administration](documentation/system-hardening-and-ssh.md)
 - [Troubleshooting and lessons learned](documentation/troubleshooting.md)
 - [Network architecture diagram](diagrams/network-topology.md)
 - [Screenshot evidence](screenshots/README.md)
 
 ## Project Status
 
-**In Progress** — Milestone 2 (virtual networking and Windows Firewall administration) completed; Linux service configuration, security analysis and baseline snapshot remain pending.
+**In Progress** — Milestone 3 (system patching, firewall hardening and SSH remote administration) completed for the documented scope. The next step is installing network investigation tools. Additional SSH security verification, isolation testing, traffic and log analysis, and the baseline snapshot remain pending.

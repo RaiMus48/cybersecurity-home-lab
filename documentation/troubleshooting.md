@@ -51,3 +51,29 @@ Supporting evidence: [virtual disk verification](../screenshots/04-virtual-disk.
 **Status:** Resolved.
 
 For the complete firewall configuration, commands and test results, see [Network Configuration](network-configuration.md).
+
+## Milestone 3: Patching, firewall and SSH
+
+### VirtualBox clipboard sharing
+
+**Problem:** Bidirectional clipboard sharing was attempted but did not work.
+
+**Action:** Deferred further clipboard troubleshooting and installed OpenSSH Server to enable remote administration through the dedicated host-only network.
+
+**Lesson:** Select an appropriate alternative administration workflow rather than treating an unrelated desktop-integration issue as a blocker.
+
+**Status:** Clipboard issue unresolved; alternative SSH workflow operational.
+
+### SSH password authentication failure
+
+**Problem:** The first SSH login attempt returned `Permission denied, please try again.` and the connection later closed.
+
+**Investigation:** The Windows TCP port 22 test had already succeeded, demonstrating that the allowed host could reach the service. The error was an authentication failure, not a TCP connectivity failure.
+
+**Resolution:** Retried the SSH connection and successfully logged into Ubuntu using password authentication. Verified the remote environment using Linux identity, directory, interface, uptime and virtualization commands. The exact reason for the initial failure was not determined.
+
+**Lesson:** Diagnose reachability and authentication separately. A successful TCP test is not the same as a successful login.
+
+**Status:** Remote login verified; initial failure resolved operationally. Independent host fingerprint verification and SSH key authentication remain pending.
+
+See [Milestone 3](system-hardening-and-ssh.md) for the full commands, verification results and security limitations.
