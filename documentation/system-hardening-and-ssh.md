@@ -21,6 +21,8 @@ The package upgrade operation can be reproduced with `sudo apt upgrade`; the sav
 
 **Security principle:** Regularly refreshing and applying package updates helps reduce exposure to known vulnerabilities. Reboot requirements and running versions should be checked separately.
 
+**Evidence:** [Repository refresh (138 available updates)](../screenshots/14-package-update.PNG) · [System upgrade output](../screenshots/15-system-upgrade.PNG). The subsequent [SSH login banner](../screenshots/20-ssh-authentication-and-login.PNG) reports zero immediately available updates.
+
 ## 2. OpenSSH Server and socket verification
 
 An attempt to enable bidirectional clipboard sharing in VirtualBox was unsuccessful. Rather than spending more time troubleshooting clipboard integration, SSH was selected as the remote administration method.
@@ -42,6 +44,8 @@ ss -tln
 | IPv6 listener | `[::]:22` |
 
 The listener is not bound exclusively to the host-only IP. Network access is restricted through the guest firewall rather than by changing the socket binding.
+
+**Evidence:** [SSH socket and TCP listener verification](../screenshots/16-ssh-socket-verification.PNG).
 
 ## 3. Ubuntu firewall configuration
 
@@ -73,6 +77,8 @@ The exception permits the designated Windows lab host to initiate SSH connection
 
 **Security principles:** Default deny, least privilege, limited service exposure and layered network access controls. The configuration was inspected, but rejection of unauthorized source addresses or interfaces was not tested.
 
+**Evidence:** [Restricted UFW SSH exception](../screenshots/17-ufw-restricted-ssh-rule.PNG) · [Active firewall configuration](../screenshots/18-ufw-active-status.PNG).
+
 ## 4. Windows-to-Ubuntu TCP connectivity
 
 Used Windows PowerShell to verify that the SSH service was reachable through the intended virtual network.
@@ -90,6 +96,8 @@ Test-NetConnection 192.168.56.101 -Port 22
 | `TcpTestSucceeded` | `True` |
 
 This verifies successful TCP connectivity from the allowed host; it does not verify authentication or the rejection of unauthorized connections.
+
+**Evidence:** [Successful Windows TCP port 22 test](../screenshots/19-ssh-port-connectivity.PNG).
 
 ## 5. SSH authentication and remote administration
 
@@ -125,6 +133,8 @@ systemd-detect-virt
 
 These results demonstrate functional remote Linux administration through the Windows host-only network using password authentication. SSH key-based authentication has not been configured or verified.
 
+**Evidence:** [Initial authentication failure and successful SSH login](../screenshots/20-ssh-authentication-and-login.PNG) · [Remote Linux administration verification](../screenshots/21-ssh-remote-administration.PNG).
+
 ## 6. Troubleshooting and skills demonstrated
 
 - Package repository maintenance and system patching.
@@ -139,7 +149,7 @@ See [Troubleshooting and Lessons Learned](troubleshooting.md) for the consolidat
 
 ## 7. Evidence and remaining work
 
-The original screenshots supporting package updates, upgrades, SSH socket verification, UFW configuration, TCP connectivity, authentication and remote administration have been identified. The files will be published after personal and device identifiers have been redacted; see the [evidence inventory](../screenshots/README.md). No missing screenshots or test results have been fabricated.
+Eight original screenshots supporting package updates, upgrades, SSH socket verification, UFW configuration, TCP connectivity, authentication and remote administration are published in the [evidence inventory](../screenshots/README.md). The relevant account and device identifiers and unrelated desktop content were concealed using opaque pixel redaction and limited cropping. The commands and results remain unchanged. No missing screenshots or test results have been fabricated.
 
 - [x] Refresh package repositories and perform system upgrades.
 - [x] Install and verify OpenSSH Server.

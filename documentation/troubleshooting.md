@@ -74,6 +74,8 @@ For the complete firewall configuration, commands and test results, see [Network
 
 **Lesson:** Diagnose reachability and authentication separately. A successful TCP test is not the same as a successful login.
 
+**Evidence:** [Successful TCP reachability test](../screenshots/19-ssh-port-connectivity.PNG) and [Authentication failure followed by successful login](../screenshots/20-ssh-authentication-and-login.PNG).
+
 **Status:** Remote login verified; initial failure resolved operationally. Independent host fingerprint verification and SSH key authentication remain pending.
 
 See [Milestone 3](system-hardening-and-ssh.md) for the full commands, verification results and security limitations.

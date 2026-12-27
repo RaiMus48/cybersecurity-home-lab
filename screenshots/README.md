@@ -35,17 +35,17 @@ The detailed configuration, measured results and troubleshooting are documented 
 
 ## Milestone 3: Patching, UFW and SSH evidence
 
-The following original captures have been identified and are awaiting redaction before publication. Filenames are reserved; no links are provided until the approved images are present in the repository.
+The following original lab captures have been published with opaque redactions and limited cropping. Personal account names, hostnames, paths, device-specific identifiers and unrelated desktop content are concealed; the lab IPv4 addresses, commands and observed results remain visible.
 
-| Planned file | Description | Publication status |
-|---|---|---|
-| `14-package-update.PNG` | Repository refresh reporting 138 available updates | Pending redaction |
-| `15-system-upgrade.PNG` | Package upgrade output | Pending redaction |
-| `16-ssh-socket-verification.PNG` | Active SSH socket, listeners and initial UFW policies | Pending redaction |
-| `17-ufw-restricted-ssh-rule.PNG` | Source- and interface-specific UFW SSH rule | Pending redaction |
-| `18-ufw-active-status.PNG` | UFW active status and restricted allow rule | Pending redaction |
-| `19-ssh-port-connectivity.PNG` | Windows PowerShell TCP 22 reachability | Pending redaction |
-| `20-ssh-authentication-and-login.PNG` | Initial password failure, subsequent successful SSH login and zero immediately available updates | Pending redaction |
-| `21-ssh-remote-administration.PNG` | Remote Linux administration and environment verification | Pending redaction |
+| File | Description |
+|---|---|
+| [14-package-update.PNG](14-package-update.PNG) | Repository refresh reporting 138 available updates |
+| [15-system-upgrade.PNG](15-system-upgrade.PNG) | Package upgrade output |
+| [16-ssh-socket-verification.PNG](16-ssh-socket-verification.PNG) | Active SSH socket, listeners and initial UFW policies |
+| [17-ufw-restricted-ssh-rule.PNG](17-ufw-restricted-ssh-rule.PNG) | Source- and interface-specific UFW SSH rule |
+| [18-ufw-active-status.PNG](18-ufw-active-status.PNG) | UFW active status and restricted allow rule |
+| [19-ssh-port-connectivity.PNG](19-ssh-port-connectivity.PNG) | Windows PowerShell TCP 22 reachability |
+| [20-ssh-authentication-and-login.PNG](20-ssh-authentication-and-login.PNG) | Initial password failure, subsequent successful SSH login and zero immediately available updates |
+| [21-ssh-remote-administration.PNG](21-ssh-remote-administration.PNG) | Remote Linux administration and environment verification |
 
 See [Milestone 3 documentation](../documentation/system-hardening-and-ssh.md) for the verified results. No evidence is claimed for unfinished security checks.
