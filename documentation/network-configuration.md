@@ -95,14 +95,21 @@ The Windows host and Ubuntu guest share the dedicated host-only subnet.
 | Windows host | Ethernet 4 | 192.168.56.1/24 |
 | Ubuntu guest | enp0s8 | 192.168.56.101/24 |
 
-| Test | Packets sent | Packets received | Packet loss | Result |
-|---|---:|---:|---:|---|
-| Windows to Ubuntu | 4 | 4 | 0% | Successful |
-| Ubuntu to Windows, before firewall rule | 4 | 0 | 100% | Failed |
-| Ubuntu to Windows, after firewall rule | Not recorded | Not recorded | Not recorded | Successful (reported) |
-| External internet connectivity after configuration | Not recorded | Not recorded | Not recorded | Continued operation (reported) |
+| Test | Packets sent | Packets received | Packet loss | Average RTT | Result |
+|---|---:|---:|---:|---:|---|
+| Windows to Ubuntu | 4 | 4 | 0% | 0 ms (Windows display; individual replies <1 ms) | Successful |
+| Ubuntu to Windows, before firewall rule | 4 | 0 | 100% | — | Failed |
+| Ubuntu to Windows, after firewall rule | 4 | 4 | 0% | 0.326 ms | Successful |
+| External internet connectivity after configuration | Not recorded | Not recorded | Not recorded | Not recorded | Continued operation (reported) |
 
-The asymmetric ping results indicated that Windows Firewall was a likely cause. After adding the targeted rule below, Ubuntu-to-Windows communication was successfully retested. A screenshot of the successful retest and its packet statistics is not available in the current evidence set.
+The asymmetric ping results indicated that Windows Firewall was a likely cause. After adding the targeted rule below, the Ubuntu-to-Windows retest received all four replies, reducing packet loss from 100% to 0% (a 100 percentage-point reduction). Ubuntu measured a minimum RTT of 0.284 ms, an average of 0.326 ms, a maximum of 0.409 ms, and an mdev of 0.048 ms.
+
+### Host-only connectivity evidence
+
+- [Windows host-only IPv4 configuration and successful ping](../screenshots/09-windows-network-verification.PNG)
+- [Initial Ubuntu-to-Windows ICMP failure](../screenshots/10-icmp-connectivity-failure.PNG)
+
+![Ubuntu-to-Windows ping before and after the firewall rule](../screenshots/13-bidirectional-connectivity.PNG)
 
 ## Windows Firewall Administration
 
@@ -137,7 +144,11 @@ New-NetFirewallRule `
 
 The rule was created successfully and persisted. It allows only ICMPv4 echo requests from the guest's lab IP to the host's lab IP on the dedicated virtual interface, rather than opening all inbound traffic or disabling the firewall.
 
-See the [network architecture diagram](../diagrams/network-topology.md) and [troubleshooting record](troubleshooting.md) for context. New screenshots are listed in the [evidence inventory](../screenshots/README.md).
+### Firewall rule evidence
+
+![Successful restricted inbound ICMPv4 rule creation](../screenshots/12-windows-firewall-rule.PNG)
+
+See the [network architecture diagram](../diagrams/network-topology.md) and [troubleshooting record](troubleshooting.md) for context. All published screenshots are listed in the [evidence inventory](../screenshots/README.md).
 
 ## Security Considerations
 

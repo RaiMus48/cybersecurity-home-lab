@@ -22,7 +22,7 @@ Supporting evidence: [virtual disk verification](../screenshots/04-virtual-disk.
 
 **Problem:** The `-c` flag was supplied without a packet count, producing an invalid argument error.
 
-**Resolution:** Corrected the command to `ping -c 4 192.168.56.1`, allowing the test to run. The corrected initial ping revealed 100% packet loss.
+**Resolution:** Corrected the command to `ping -c 4 192.168.56.1`, allowing the test to run. The corrected initial ping revealed 100% packet loss. [See initial test evidence](../screenshots/10-icmp-connectivity-failure.PNG).
 
 **Lesson:** Read error messages and validate option arguments before interpreting network results.
 
@@ -34,7 +34,7 @@ Supporting evidence: [virtual disk verification](../screenshots/04-virtual-disk.
 
 **Investigation:** Verified interfaces, IPv4 addresses and routes. Windows Firewall was identified as the likely cause of the inbound ICMP failure.
 
-**Resolution:** Created the restricted `CyberLab - Allow ICMPv4` rule and retested. Ubuntu-to-Windows connectivity was reported successful; exact retest statistics were not recorded. The firewall remained enabled.
+**Resolution:** Created the restricted `CyberLab - Allow ICMPv4` rule and retested. Ubuntu-to-Windows connectivity was verified with four replies, 0% packet loss and an average RTT of 0.326 ms. The firewall remained enabled. [See before-and-after evidence](../screenshots/13-bidirectional-connectivity.PNG).
 
 **Lesson:** Test connectivity in both directions, inspect inbound rules and permit only the required traffic.
 
@@ -42,9 +42,9 @@ Supporting evidence: [virtual disk verification](../screenshots/04-virtual-disk.
 
 ### Windows System Error 5: Access Denied
 
-**Problem:** The initial PowerShell firewall command failed with a permission error.
+**Problem:** The initial PowerShell firewall command failed with a permission error. [See access-denied evidence](../screenshots/11-powershell-permission-error.PNG).
 
-**Resolution:** Opened PowerShell as administrator, verified elevation and successfully created the rule.
+**Resolution:** Opened PowerShell as administrator, verified elevation and successfully created the rule. [See successful rule creation](../screenshots/12-windows-firewall-rule.PNG).
 
 **Lesson:** Use elevated privileges only for operations that require them.
 

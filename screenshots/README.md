@@ -19,16 +19,16 @@ Sensitive information is redacted before publication.
 | [07-connectivity-test.PNG](07-connectivity-test.PNG) | Internet and DNS tests |
 | [08-host-only-configuration.PNG](08-host-only-configuration.PNG) | Host-only adapter configuration |
 
-## Milestone 2 evidence inventory
+## Milestone 2: Networking and Windows Firewall evidence
 
-The following additional evidence was reviewed but is not yet published. Personal account names, unrelated network information and device identifiers should be removed as applicable before uploading.
+| File | Description |
+|---|---|
+| [09-windows-network-verification.PNG](09-windows-network-verification.PNG) | Windows host-only IPv4 configuration and successful Windows-to-Ubuntu ping |
+| [10-icmp-connectivity-failure.PNG](10-icmp-connectivity-failure.PNG) | Initial Ubuntu-to-Windows ping failure and command syntax errors |
+| [11-powershell-permission-error.PNG](11-powershell-permission-error.PNG) | Access denied when attempting to create the firewall rule without elevation |
+| [12-windows-firewall-rule.PNG](12-windows-firewall-rule.PNG) | Administrator PowerShell and successful restricted ICMPv4 rule creation |
+| [13-bidirectional-connectivity.PNG](13-bidirectional-connectivity.PNG) | Before-and-after Ubuntu-to-Windows test, showing 100% and 0% packet loss respectively |
 
-| Planned filename | Evidence | Status |
-|---|---|---|
-| `09-windows-network-verification.PNG` | Windows host-only configuration and successful host-to-guest ping | Available privately; pending publication |
-| `10-icmp-connectivity-failure.PNG` | Initial guest-to-host ping failure | Available privately; pending publication |
-| `11-powershell-permission-error.PNG` | Access denied during firewall rule creation | Available privately; pending publication |
-| `12-windows-firewall-rule.PNG` | Elevated PowerShell and successful firewall rule creation | Available privately; pending publication |
-| `13-bidirectional-connectivity.PNG` | Successful guest-to-host retest | Screenshot not available |
+Personal identifiers and unrelated network configuration details were redacted where applicable. The screenshots document the original lab work; no test results have been fabricated.
 
-A duplicate permission-error screenshot will be excluded. The test results and configuration are documented in [Network Configuration](../documentation/network-configuration.md). No screenshot or statistic has been fabricated.
+The detailed configuration, measured results and troubleshooting are documented in [Network Configuration](../documentation/network-configuration.md) and [Troubleshooting](../documentation/troubleshooting.md).

@@ -30,7 +30,7 @@ flowchart TD
 - The dedicated host-only network supports communication between the Windows host (`192.168.56.1`) and the Ubuntu guest (`192.168.56.101`).
 - The inbound Windows Firewall rule is scoped to ICMPv4 echo requests (type 8), the guest and host lab IPs, and interface Ethernet 4. The firewall remains enabled.
 - Promiscuous mode is set to Deny on the host-only adapter.
-- Bidirectional connectivity was successfully retested; continued internet connectivity was reported.
+- Bidirectional host-only connectivity was verified with 0% packet loss in both directions. The Ubuntu-to-Windows retest averaged 0.326 ms after the firewall rule was created. Continued internet connectivity was reported.
 - The topology shows the intended virtual network paths, not proof of complete network isolation. Broader isolation testing, SSH and the Linux firewall remain pending.
 
 See [Network Configuration](../documentation/network-configuration.md) for detailed settings and test results.
