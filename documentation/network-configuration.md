@@ -60,6 +60,14 @@ interfaces, routing information, and connection status.
 | `ping -c 4 1.1.1.1` | Test external IPv4 connectivity |
 | `ping -c 4 example.com` | Test hostname resolution and connectivity |
 
+Additional host-side and cross-platform verification commands:
+
+| Command | Platform | Purpose |
+|---|---|---|
+| `ipconfig` | Windows | Verify the dedicated host-only interface |
+| `ping 192.168.56.101` | Windows | Test connectivity to Ubuntu |
+| `ping -c 4 192.168.56.1` | Ubuntu | Test connectivity to Windows |
+
 ### Interface and Routing Evidence
 
 ![Network Interfaces](../screenshots/06-network-interfaces.PNG)
@@ -78,13 +86,67 @@ connectivity and successful hostname resolution.
 
 ![Connectivity Tests](../screenshots/07-connectivity-test.PNG)
 
+## Milestone 2: Bidirectional Connectivity
+
+The Windows host and Ubuntu guest share the dedicated host-only subnet.
+
+| Device | Interface | IPv4 address |
+|---|---|---|
+| Windows host | Ethernet 4 | 192.168.56.1/24 |
+| Ubuntu guest | enp0s8 | 192.168.56.101/24 |
+
+| Test | Packets sent | Packets received | Packet loss | Result |
+|---|---:|---:|---:|---|
+| Windows to Ubuntu | 4 | 4 | 0% | Successful |
+| Ubuntu to Windows, before firewall rule | 4 | 0 | 100% | Failed |
+| Ubuntu to Windows, after firewall rule | Not recorded | Not recorded | Not recorded | Successful (reported) |
+| External internet connectivity after configuration | Not recorded | Not recorded | Not recorded | Continued operation (reported) |
+
+The asymmetric ping results indicated that Windows Firewall was a likely cause. After adding the targeted rule below, Ubuntu-to-Windows communication was successfully retested. A screenshot of the successful retest and its packet statistics is not available in the current evidence set.
+
+## Windows Firewall Administration
+
+An inbound rule was created in an administrator PowerShell session. Administrator privileges were verified before running the command.
+
+| Setting | Configuration |
+|---|---|
+| Rule display name | CyberLab - Allow ICMPv4 |
+| Direction | Inbound |
+| Protocol | ICMPv4 |
+| ICMP type | 8 (Echo Request) |
+| Action | Allow |
+| Enabled | True |
+| Local address | 192.168.56.1 |
+| Remote address | 192.168.56.101 |
+| Interface alias | Ethernet 4 |
+| Profile | Any |
+| Policy store | PersistentStore |
+
+```powershell
+New-NetFirewallRule `
+    -DisplayName "CyberLab - Allow ICMPv4" `
+    -Direction Inbound `
+    -Protocol ICMPv4 `
+    -IcmpType 8 `
+    -Action Allow `
+    -LocalAddress 192.168.56.1 `
+    -RemoteAddress 192.168.56.101 `
+    -InterfaceAlias "Ethernet 4" `
+    -Profile Any
+```
+
+The rule was created successfully and persisted. It allows only ICMPv4 echo requests from the guest's lab IP to the host's lab IP on the dedicated virtual interface, rather than opening all inbound traffic or disabling the firewall.
+
+See the [network architecture diagram](../diagrams/network-topology.md) and [troubleshooting record](troubleshooting.md) for context. New screenshots are listed in the [evidence inventory](../screenshots/README.md).
+
 ## Security Considerations
 
 - NAT avoids directly bridging the virtual machine to the physical network.
 - Host-only networking provides a separate host-to-guest communication path.
 - Promiscuous mode is disabled on the host-only adapter.
 - Personal and device identifiers have been redacted from screenshots.
-- Firewall configuration and network isolation testing remain pending.
+- Windows Firewall remained enabled; the inbound echo-request rule is restricted to the host-only interface and guest IP.
+- This rule is not a general isolation guarantee. Linux firewall configuration and broader network isolation testing remain pending.
 
 ## Skills Demonstrated
 
@@ -96,6 +158,9 @@ connectivity and successful hostname resolution.
 - DNS resolution testing
 - ICMP connectivity testing
 - Network troubleshooting
+- Windows Firewall administration
+- PowerShell administration and privilege elevation
+- Least privilege and cross-platform communication
 
 ## Progress
 
@@ -105,12 +170,15 @@ connectivity and successful hostname resolution.
 - [x] Verify DNS resolution
 - [x] Configure host-only adapter
 - [x] Verify host-only IP assignment
-- [ ] Test Windows-to-Ubuntu communication
+- [x] Test Windows-to-Ubuntu communication
+- [x] Test Ubuntu-to-Windows communication
+- [x] Create restricted Windows Firewall rule
+- [x] Confirm continued internet connectivity
 - [ ] Verify network isolation
 - [ ] Configure SSH
-- [ ] Configure firewall rules
+- [ ] Configure Linux firewall rules
 - [ ] Analyse network traffic
 
 ## Status
 
-In Progress.
+Milestone 2: Completed. Broader network isolation testing, Linux firewall configuration, SSH and traffic analysis remain pending.
