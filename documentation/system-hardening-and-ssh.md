@@ -159,6 +159,6 @@ Eight original screenshots supporting package updates, upgrades, SSH socket veri
 - [ ] Independently verify the SSH host fingerprint.
 - [ ] Configure and verify SSH key-based authentication.
 - [ ] Test rejection of unauthorized connections and broader network isolation.
-- [ ] Install network investigation tools (next practical step).
+- [x] Install network investigation tools (completed in [Milestone 4](network-investigation.md)).
 
 The larger project remains in progress; HTTP configuration, network traffic analysis, security log analysis and baseline VM snapshot are also pending.

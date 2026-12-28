@@ -49,3 +49,18 @@ The following original lab captures have been published with opaque redactions a
 | [21-ssh-remote-administration.PNG](21-ssh-remote-administration.PNG) | Remote Linux administration and environment verification |
 
 See [Milestone 3 documentation](../documentation/system-hardening-and-ssh.md) for the verified results. No evidence is claimed for unfinished security checks.
+
+## Milestone 4: Network investigation and service discovery evidence
+
+The six original captures below were cropped to the relevant terminal output and redacted using solid pixel masks. Lab IPv4 addresses, commands and observed service or connectivity results remain visible.
+
+| File | Description |
+|---|---|
+| [22-network-tools-installation.PNG](22-network-tools-installation.PNG) | APT refresh and installation output; one package remains upgradable |
+| [23-tool-verification-and-nmap-scan.PNG](23-tool-verification-and-nmap-scan.PNG) | Tool version/help outputs and default Nmap localhost scan |
+| [24-service-version-detection.PNG](24-service-version-detection.PNG) | Targeted service version detection for SSH and CUPS |
+| [25-listening-services.PNG](25-listening-services.PNG) | TCP/UDP sockets, address bindings and associated processes |
+| [26-cross-platform-command-error.PNG](26-cross-platform-command-error.PNG) | Windows cmdlet not found in Ubuntu SSH shell |
+| [27-remote-network-exposure.PNG](27-remote-network-exposure.PNG) | Correct Windows PowerShell tests: TCP 22 succeeds, TCP 631 fails with ICMP reachable |
+
+See [Milestone 4 documentation](../documentation/network-investigation.md) for commands, verified results and limitations.

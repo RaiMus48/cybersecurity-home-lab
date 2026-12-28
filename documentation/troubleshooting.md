@@ -79,3 +79,17 @@ For the complete firewall configuration, commands and test results, see [Network
 **Status:** Remote login verified; initial failure resolved operationally. Independent host fingerprint verification and SSH key authentication remain pending.
 
 See [Milestone 3](system-hardening-and-ssh.md) for the full commands, verification results and security limitations.
+
+## Milestone 4: Cross-platform command execution
+
+### Windows PowerShell command executed inside the Ubuntu SSH shell
+
+**Problem:** Invoking `Test-NetConnection` inside the Ubuntu SSH session returned `command not found` for both TCP probes.
+
+**Investigation:** Recognized that the prompt belonged to the Ubuntu guest. The command is a Windows PowerShell cmdlet; this error did not establish a network connectivity problem.
+
+**Resolution:** Exited SSH with `exit`, confirmed the Windows PowerShell prompt, and ran both tests from the Windows host. TCP port 22 succeeded; port 631 failed while ICMP reachability succeeded.
+
+**Lesson:** Verify the active shell and distinguish execution-environment errors from network or service failures. Compare local service binding with observed remote reachability before drawing conclusions about firewall behavior.
+
+**Status:** Resolved. See [Original command error](../screenshots/26-cross-platform-command-error.PNG) and [Corrected test results](../screenshots/27-remote-network-exposure.PNG); full results and limitations are documented in [Milestone 4](network-investigation.md).

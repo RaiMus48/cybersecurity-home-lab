@@ -40,7 +40,9 @@ and defensive cybersecurity.
 - [ ] Post-upgrade restart requirement verification
 - [ ] Independent SSH host fingerprint verification and key-based authentication
 - [ ] Unauthorized connection rejection and broader network isolation testing
-- [ ] Essential cybersecurity tools
+- [x] Install and verify essential cybersecurity tools
+- [x] Local Nmap port scanning and service version detection
+- [x] Listening socket investigation and Windows-to-Ubuntu TCP reachability comparison
 - [ ] HTTP server configuration
 - [ ] Network traffic analysis
 - [ ] Security log analysis
@@ -63,6 +65,9 @@ and defensive cybersecurity.
 - Refreshed Ubuntu repositories and performed system upgrades; the subsequent SSH login reported zero immediately available updates.
 - Configured a default-deny inbound UFW firewall and a source- and interface-restricted SSH exception.
 - Verified TCP port 22 reachability from Windows, resolved an initial SSH authentication failure and successfully administered Ubuntu remotely.
+- Installed and verified a network investigation toolkit, identified two open TCP ports in a local Nmap scan and detected their reported service versions.
+- Inspected listening sockets and compared the local results with Windows TCP probes: SSH succeeded, while CUPS was not remotely reachable through the tested host-only path.
+- Diagnosed a cross-platform command environment error and repeated the tests from the correct shell.
 
 ## Skills Developed
 
@@ -79,6 +84,9 @@ and defensive cybersecurity.
 - Linux service and socket inspection
 - UFW firewall administration
 - SSH remote administration and authentication troubleshooting
+- Nmap port and service discovery
+- Listening socket and network exposure analysis
+- Cross-platform connectivity testing
 
 ## Tools and Technologies
 
@@ -90,6 +98,7 @@ and defensive cybersecurity.
 - systemd and ss
 - OpenSSH Server and Windows OpenSSH client
 - UFW
+- Nmap (practised); tcpdump, OpenBSD Netcat, DNS utilities and cURL (installed and verified)
 
 ## Documentation
 
@@ -97,10 +106,11 @@ and defensive cybersecurity.
 - [Ubuntu system verification](documentation/system-verification.md)
 - [Network configuration and Windows Firewall](documentation/network-configuration.md)
 - [System patching, firewall hardening and SSH administration](documentation/system-hardening-and-ssh.md)
+- [Network investigation and service discovery](documentation/network-investigation.md)
 - [Troubleshooting and lessons learned](documentation/troubleshooting.md)
 - [Network architecture diagram](diagrams/network-topology.md)
 - [Screenshot evidence](screenshots/README.md)
 
 ## Project Status
 
-**In Progress** — Milestone 3 (system patching, firewall hardening and SSH remote administration) completed for the documented scope. The next step is installing network investigation tools. Additional SSH security verification, isolation testing, traffic and log analysis, and the baseline snapshot remain pending.
+**In Progress** — Milestone 4 (network investigation and service discovery) completed for the documented scope. The next step is HTTP services and network traffic analysis. Practical packet capture, DNS and Netcat exercises, additional SSH security verification, isolation testing, log analysis and the baseline snapshot remain pending.

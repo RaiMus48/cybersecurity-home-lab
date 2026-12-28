@@ -159,6 +159,7 @@ See the [network architecture diagram](../diagrams/network-topology.md) and [tro
 - Windows Firewall remained enabled; the inbound echo-request rule is restricted to the host-only interface and guest IP.
 - The Ubuntu guest now uses an active UFW firewall with default-deny incoming and default-allow outgoing policies. Its SSH exception is restricted to TCP port 22 from the Windows host (192.168.56.1) on enp0s8. The allowed connection was tested successfully; unauthorized rejection and broader isolation testing have not been performed.
 - See [System Patching, Firewall Hardening and SSH Remote Administration](system-hardening-and-ssh.md) for the full Linux firewall configuration and TCP/SSH verification.
+- Milestone 4 compared local TCP service discovery with Windows host-only TCP tests. SSH port 22 was reachable; CUPS port 631 was not, while ICMP reachability persisted. See [Network Investigation and Service Discovery](network-investigation.md) for observed socket bindings and limitations.
 
 ## Skills Demonstrated
 
@@ -190,6 +191,7 @@ See the [network architecture diagram](../diagrams/network-topology.md) and [tro
 - [x] Configure and verify Linux firewall rules
 - [ ] Test unauthorized connection rejection and broader network isolation
 - [ ] Independently verify SSH host fingerprint and configure key-based authentication
+- [x] Compare local Nmap port states with authorized Windows TCP reachability
 - [ ] Analyse network traffic
 
 ## Status
