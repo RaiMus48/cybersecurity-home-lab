@@ -161,6 +161,8 @@ See the [network architecture diagram](../diagrams/network-topology.md) and [tro
 - See [System Patching, Firewall Hardening and SSH Remote Administration](system-hardening-and-ssh.md) for the full Linux firewall configuration and TCP/SSH verification.
 - Milestone 4 compared local TCP service discovery with Windows host-only TCP tests. SSH port 22 was reachable; CUPS port 631 was not, while ICMP reachability persisted. See [Network Investigation and Service Discovery](network-investigation.md) for observed socket bindings and limitations.
 
+- Milestone 5 temporarily scoped HTTP TCP 8000 to the Windows host on enp0s8, then removed the exception and stopped the service. Final Windows tests verified TCP 8000 was unreachable and TCP 22 remained reachable. See [Milestone 5](http-traffic-analysis.md).
+
 ## Skills Demonstrated
 
 - Virtual network configuration
@@ -192,8 +194,8 @@ See the [network architecture diagram](../diagrams/network-topology.md) and [tro
 - [ ] Test unauthorized connection rejection and broader network isolation
 - [ ] Independently verify SSH host fingerprint and configure key-based authentication
 - [x] Compare local Nmap port states with authorized Windows TCP reachability
-- [ ] Analyse network traffic
+- [x] Test temporary HTTP firewall exception and analyze TCP/HTTP traffic (see [Milestone 5](http-traffic-analysis.md))
 
 ## Status
 
-Milestone 2: Completed. The subsequent SSH and Linux firewall configuration is documented in [Milestone 3](system-hardening-and-ssh.md). Broader isolation testing, additional SSH security verification and traffic analysis remain pending.
+Milestone 2: Completed. The subsequent SSH and Linux firewall configuration is documented in [Milestone 3](system-hardening-and-ssh.md). Milestone 5 verified temporary HTTP firewall access, packet analysis and subsequent cleanup; see [HTTP Services, Firewall Testing and Network Traffic Analysis](http-traffic-analysis.md). Broader isolation testing and additional SSH security verification remain pending.

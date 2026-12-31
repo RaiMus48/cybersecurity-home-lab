@@ -161,8 +161,9 @@ Initially attempted the Windows-specific `Test-NetConnection` command inside the
 - [x] Inspect listening sockets and associated processes.
 - [x] Compare local port states with Windows TCP reachability.
 - [x] Diagnose and correct the cross-platform command environment error.
-- [ ] Configure and test an HTTP server.
-- [ ] Perform practical packet capture, DNS and Netcat exercises.
+- [x] Configure and test an HTTP server (completed in [Milestone 5](http-traffic-analysis.md)).
+- [x] Perform practical packet capture and HTTP analysis (completed in [Milestone 5](http-traffic-analysis.md)).
+- [ ] Perform practical DNS and Netcat exercises.
 - [ ] Investigate security logs.
 - [ ] Verify post-upgrade restart requirements.
 - [ ] Independently verify SSH host fingerprint and configure key-based authentication.
@@ -171,4 +172,4 @@ Initially attempted the Windows-specific `Test-NetConnection` command inside the
 
 Six original screenshots were published with opaque pixel redactions and limited cropping. Personal account names, hostnames, directory paths and device-specific IPv6 identifiers have been excluded or concealed; observed commands and results are preserved. See the [complete screenshot inventory](../screenshots/README.md).
 
-**Next practical milestone:** HTTP services and network traffic analysis.
+**Subsequent milestone:** [HTTP services, firewall testing and network traffic analysis](http-traffic-analysis.md) is completed for its documented scope. Security log investigation remains pending.

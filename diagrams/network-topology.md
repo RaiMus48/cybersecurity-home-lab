@@ -42,3 +42,17 @@ flowchart TD
 - The SSH listener is not interface-bound; the UFW rule implements the access restriction. The diagram shows logical network paths and configured policy, not proof of complete network isolation. Unauthorized-connection rejection and broader isolation testing remain pending.
 
 See [Network Configuration](../documentation/network-configuration.md) and [System Patching, Firewall Hardening and SSH Remote Administration](../documentation/system-hardening-and-ssh.md) and [Network Investigation and Service Discovery](../documentation/network-investigation.md) for detailed settings and test results.
+
+## Milestone 5: Temporary HTTP exercise (historical)
+
+```mermaid
+flowchart LR
+    W["Windows host<br/>192.168.56.1"] -->|"TCP 8000 · HTTP requests"| H["Host-only subnet<br/>192.168.56.0/24"]
+    H --> NIC["Ubuntu enp0s8<br/>192.168.56.101"]
+    NIC --> F["UFW temporary rule<br/>Allow from 192.168.56.1<br/>to 192.168.56.101 TCP 8000"]
+    F --> S["Non-root Python HTTP server<br/>192.168.56.101:8000"]
+    NIC -. "tcpdump: TCP 8000" .-> P["http_traffic.pcap"]
+    P -. "SCP over SSH TCP 22" .-> W
+```
+
+The diagram above depicts the temporary exercise, not current service exposure. Initial TCP 8000 access failed; the restricted rule allowed access from the approved Windows host. The server and temporary firewall rule were subsequently removed; the main topology above is the restored design. Final host-only probes returned TCP 8000 **False** and TCP 22 **True**. See [Milestone 5](../documentation/http-traffic-analysis.md).

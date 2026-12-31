@@ -43,8 +43,10 @@ and defensive cybersecurity.
 - [x] Install and verify essential cybersecurity tools
 - [x] Local Nmap port scanning and service version detection
 - [x] Listening socket investigation and Windows-to-Ubuntu TCP reachability comparison
-- [ ] HTTP server configuration
-- [ ] Network traffic analysis
+- [x] Temporary HTTP service configuration and restricted UFW access testing
+- [x] HTTP and TCP packet capture, Wireshark analysis and secure evidence transfer
+- [x] Temporary HTTP exposure removed; SSH access retained
+- [ ] Practical DNS and Netcat exercises
 - [ ] Security log analysis
 - [ ] Baseline VM snapshot
 
@@ -68,6 +70,9 @@ and defensive cybersecurity.
 - Installed and verified a network investigation toolkit, identified two open TCP ports in a local Nmap scan and detected their reported service versions.
 - Inspected listening sockets and compared the local results with Windows TCP probes: SSH succeeded, while CUPS was not remotely reachable through the tested host-only path.
 - Diagnosed a cross-platform command environment error and repeated the tests from the correct shell.
+- Deployed a non-root HTTP service on the lab-only interface, demonstrated default-deny firewall behavior and restricted access to the Windows host.
+- Captured 30 TCP packets (zero kernel drops), reconstructed three HTTP transactions (two 200 responses and one 404), and securely transferred the capture using SCP.
+- Demonstrated readable plaintext HTTP payloads, inspected server information disclosure, and removed temporary HTTP access while retaining SSH connectivity.
 
 ## Skills Developed
 
@@ -87,6 +92,10 @@ and defensive cybersecurity.
 - Nmap port and service discovery
 - Listening socket and network exposure analysis
 - Cross-platform connectivity testing
+- HTTP request/response and status-code analysis
+- TCP packet capture, stream reconstruction and reassembly
+- Wireshark filtering, protocol hierarchy, conversations and endpoints
+- Secure evidence transfer and temporary service cleanup
 
 ## Tools and Technologies
 
@@ -98,7 +107,8 @@ and defensive cybersecurity.
 - systemd and ss
 - OpenSSH Server and Windows OpenSSH client
 - UFW
-- Nmap (practised); tcpdump, OpenBSD Netcat, DNS utilities and cURL (installed and verified)
+- Nmap, tcpdump, cURL, SCP, Python HTTP server, Wireshark and Npcap (practised/installed for lab work)
+- OpenBSD Netcat and DNS utilities (installed and verified; practical exercises pending)
 
 ## Documentation
 
@@ -107,10 +117,11 @@ and defensive cybersecurity.
 - [Network configuration and Windows Firewall](documentation/network-configuration.md)
 - [System patching, firewall hardening and SSH administration](documentation/system-hardening-and-ssh.md)
 - [Network investigation and service discovery](documentation/network-investigation.md)
+- [HTTP services, firewall testing and network traffic analysis](documentation/http-traffic-analysis.md)
 - [Troubleshooting and lessons learned](documentation/troubleshooting.md)
 - [Network architecture diagram](diagrams/network-topology.md)
 - [Screenshot evidence](screenshots/README.md)
 
 ## Project Status
 
-**In Progress** — Milestone 4 (network investigation and service discovery) completed for the documented scope. The next step is HTTP services and network traffic analysis. Practical packet capture, DNS and Netcat exercises, additional SSH security verification, isolation testing, log analysis and the baseline snapshot remain pending.
+**In Progress** — Milestone 5 (HTTP services, firewall testing and network traffic analysis) completed for the documented scope. Temporary HTTP exposure has been removed and authorized SSH remains reachable. Security log analysis is the next practical milestone; DNS/Netcat exercises, additional SSH verification, post-upgrade restart verification, broader isolation testing and the baseline snapshot remain pending.

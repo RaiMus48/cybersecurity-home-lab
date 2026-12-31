@@ -93,3 +93,13 @@ See [Milestone 3](system-hardening-and-ssh.md) for the full commands, verificati
 **Lesson:** Verify the active shell and distinguish execution-environment errors from network or service failures. Compare local service binding with observed remote reachability before drawing conclusions about firewall behavior.
 
 **Status:** Resolved. See [Original command error](../screenshots/26-cross-platform-command-error.PNG) and [Corrected test results](../screenshots/27-remote-network-exposure.PNG); full results and limitations are documented in [Milestone 4](network-investigation.md).
+
+## Milestone 5: HTTP service and firewall testing
+
+| Observation | Investigation and outcome | Lesson |
+|---|---|---|
+| TCP 8000 initially unreachable | Confirmed the Python listener with `ss` and active default-deny UFW. Added a source-, destination-, interface-, port- and protocol-specific rule; Windows TCP retest succeeded. | Distinguish a listening service from remotely permitted access; change only the required firewall policy. |
+| HTTP 404 on deliberately nonexistent path | Captured and reconstructed the request and 404 response in Wireshark. | A valid HTTP error response indicates application-layer handling, not a failed TCP connection. |
+| Temporary service exposure | Stopped the server, deleted the HTTP firewall rule and checked both listeners and Windows TCP connectivity. TCP 8000 was unavailable and TCP 22 still succeeded. | Remove temporary services and exceptions; verify intended access remains. |
+
+Evidence: [Before/after HTTP connectivity](../screenshots/30-http-firewall-before-after.PNG), [404 stream](../screenshots/43-wireshark-failed-stream.PNG), [final firewall status](../screenshots/49-ufw-final-status.PNG), [final TCP tests](../screenshots/51-final-http-and-ssh-connectivity.PNG). See [Milestone 5](http-traffic-analysis.md) for packet analysis, security findings and test limitations.

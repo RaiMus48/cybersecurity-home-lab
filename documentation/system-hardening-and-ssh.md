@@ -161,4 +161,4 @@ Eight original screenshots supporting package updates, upgrades, SSH socket veri
 - [ ] Test rejection of unauthorized connections and broader network isolation.
 - [x] Install network investigation tools (completed in [Milestone 4](network-investigation.md)).
 
-The larger project remains in progress; HTTP configuration, network traffic analysis, security log analysis and baseline VM snapshot are also pending.
+The larger project remains in progress. HTTP configuration, firewall testing and network traffic analysis were completed in [Milestone 5](http-traffic-analysis.md), including removal of the temporary HTTP exception and confirmation that authorized SSH remained reachable. Security log analysis and a baseline VM snapshot remain pending.
